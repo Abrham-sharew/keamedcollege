@@ -1,5 +1,5 @@
-// Simple test script to verify deployment configuration
-console.log('Testing deployment configuration...');
+// Simple test script to verify Vercel deployment configuration
+console.log('Testing Vercel deployment configuration...');
 
 // Check if required environment variables are set
 const requiredEnvVars = ['PORT', 'DB_HOST', 'DB_USER', 'DB_NAME', 'JWT_SECRET'];
@@ -19,4 +19,12 @@ console.log('Node.js version:', nodeVersion);
 const nodeEnv = process.env.NODE_ENV || 'development';
 console.log('Environment:', nodeEnv);
 
-console.log('Deployment configuration test completed.');
+// Check for Vercel-specific environment variables
+if (process.env.VERCEL_ENV) {
+  console.log('Vercel environment:', process.env.VERCEL_ENV);
+  if (process.env.DATABASE_URL) {
+    console.log('Database URL is set for Vercel deployment');
+  }
+}
+
+console.log('Vercel deployment configuration test completed.');

@@ -29,7 +29,7 @@ app.use(express.urlencoded({ limit: "50mb", extended: true })); // URL-encoded f
 // Serve static files from uploads folder
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
-// Serve frontend static files in production
+// Serve frontend static files in production (Vercel)
 if (process.env.NODE_ENV === "production") {
   app.use(express.static(path.join(__dirname, "../frontend")));
   
@@ -54,16 +54,17 @@ app.get("/", (req, res) => {
 
 // Start server
 const PORT = process.env.PORT || 5000;
-const server = app.listen(PORT, () => {
-  console.log(`🚀 Server running on port ${PORT}`);
-  
-  // In production, also log the Render URL if available
-  if (process.env.RENDER_EXTERNAL_URL) {
-    console.log(`External URL: ${process.env.RENDER_EXTERNAL_URL}`);
-  }
-  
-  console.log(`Press Ctrl+C to stop the server`);
-});
+
+// Export for Vercel
+export default app;
+
+// Only start server if not running on Vercel
+if (!process.env.NOW_REGION) {
+  const server = app.listen(PORT, () => {
+    console.log(`🚀 Server running on http://localhost:${PORT}`);
+    console.log(`Press Ctrl+C to stop the server`);
+  });
+}
 
 // Handle server errors
 server.on('error', (error) => {

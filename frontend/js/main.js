@@ -1,6 +1,6 @@
- // Use Render backend URL in production, localhost in development
- const API_BASE_URL = window.location.hostname.includes('onrender.com') 
-   ? "https://kea-medcollege.onrender.com/api" 
+ // Use Vercel backend URL in production, localhost in development
+ const API_BASE_URL = window.location.hostname.includes('vercel.app') 
+   ? `/api` 
    : "http://localhost:3002/api";
     const token = localStorage.getItem("token");
     const username = localStorage.getItem("username");

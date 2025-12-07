@@ -17,7 +17,7 @@ This is the official website for KEA Medical College, built with Node.js, Expres
 
 - Node.js (v18 or higher)
 - MySQL database
-- Render account
+- Vercel account
 
 ### Local Setup
 
@@ -29,20 +29,20 @@ This is the official website for KEA Medical College, built with Node.js, Expres
 6. Start the backend server: `npm start`
 7. Open `frontend/index.html` in your browser
 
-### Deploying to Render
+### Deploying to Vercel
 
 1. Fork this repository to your GitHub account
-2. Create a new Web Service on Render
+2. Create a new Project on Vercel
 3. Connect your GitHub repository
-4. Set the following environment variables in Render:
+4. Set the following environment variables in Vercel:
    - `DB_HOST`: Your MySQL database host
    - `DB_USER`: Your MySQL database user
    - `DB_PASS`: Your MySQL database password
    - `DB_NAME`: Your MySQL database name
    - `JWT_SECRET`: A secure secret for JWT tokens
    - `NODE_ENV`: production
-5. Set the build command to `npm install`
-6. Set the start command to `node server.js`
+5. Set the build command to `npm run vercel-build`
+6. Set the output directory to `.`
 7. Deploy!
 
 ## Project Structure
